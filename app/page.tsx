@@ -1,14 +1,44 @@
 "use client";
 import { useState, useRef, useEffect, useMemo } from "react";
 import DropdownAyat from "./components/ui/DropdownAyatQuran";
-import {
-  Surah,
-  Ayat,
-  RangeHafalan,
-  AyatResult,
-  ValidatedWord,
-  ValidatedCharacter,
-} from "@/types/quran";
+export interface Ayat {
+  nomorAyat: number;
+  teksArab: string;
+  teksLatin: string;
+  teksIndonesia: string;
+}
+
+export interface Surah {
+  nomor: number;
+  namaLatin: string;
+  jumlahAyat: number;
+  ayat?: Ayat[];
+}
+
+export interface RangeHafalan {
+  start: number;
+  end: number;
+  surahName?: string;
+}
+
+export interface ValidatedCharacter {
+  text: string;
+  isCorrect: boolean;
+}
+
+export interface ValidatedWord {
+  fullWord: string;
+  characters: ValidatedCharacter[];
+  isWordCorrect: boolean;
+  // If your UI still needs these at the word level for the scoreData:
+  text: string; 
+  isCorrect: boolean;
+}
+
+export interface AyatResult {
+  nomorAyat: number;
+  words: ValidatedWord[];
+}
 
 export default function WhisperQuranChecker() {
   // --- States ---
