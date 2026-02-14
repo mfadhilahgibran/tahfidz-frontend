@@ -8,7 +8,7 @@ import {
   AyatResult,
   ValidatedWord,
   ValidatedCharacter,
-} from "../types/quran";
+} from "@/types/quran";
 
 export default function WhisperQuranChecker() {
   // --- States ---
