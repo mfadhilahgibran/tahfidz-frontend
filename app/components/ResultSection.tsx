@@ -1,5 +1,5 @@
 import React from "react";
-import { RangeHafalan } from "../types/quran";
+import { RangeHafalan } from "../../types/quran";
 
 interface WordResult {
   text: string;
