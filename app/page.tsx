@@ -111,16 +111,28 @@ export default function WhisperQuranChecker() {
 
   // --- Helpers --- CLEAN TEXT ARAB
   const cleanArabic = (text: string) => {
-    if (!text) return "";
-    return text
-      .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "") // Hapus harakat & Alif kecil
-      .replace(/[أإآ]/g, "ا") // Normalisasi Alif
-      .replace(/ا/g, "") // HAPUS SEMUA ALIF agar "العالمين" == "العلمين"
-      .replace(/[ى]/g, "ي") // Normalisasi Ya
-      .replace(/[ة]/g, "ه") // Normalisasi Ta Marbutah
-      .replace(/[^\u0621-\u064A]/g, "") // Hapus selain huruf Arab dasar
-      .trim();
-  };
+  if (!text) return "";
+  
+  // 1. Simpan teks asli tanpa harakat dulu
+  let cleaned = text
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "");
+
+  // 2. Normalisasi Alif di awal agar seragam
+  cleaned = cleaned.replace(/[أإآ]/g, "ا");
+
+  // 3. LOGIKA KHUSUS: Hanya hapus Lam jika itu Alif Lam Syamsiyah
+  // Regex ini mencari 'ا' + 'ل' yang diikuti salah satu huruf Syamsiyah
+  const syamsiyahRegex = /ال(?=[تثدذر‍زسشصضطظلن])/g;
+  cleaned = cleaned.replace(syamsiyahRegex, "ا"); 
+
+  // 4. Lanjutkan sisa normalisasi seperti biasa
+  return cleaned
+    .replace(/ا/g, "")                             // Hapus Alif (mad)
+    .replace(/[ى]/g, "ي")
+    .replace(/[ة]/g, "ه")
+    .replace(/[^\u0621-\u064A]/g, "")              // Hapus karakter non-Arab
+    .trim();
+};
 
   // filtered surah
   const filteredSurahList = surahList.filter((s) =>
